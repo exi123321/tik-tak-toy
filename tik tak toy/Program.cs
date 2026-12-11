@@ -18,7 +18,7 @@ internal class Program
     {
         if (m[row,col] == 0)
         {
-            m[row, col] = 1;
+            m[row, col] = user;
             return true;
         }
         return false;
@@ -27,19 +27,23 @@ internal class Program
     private static void Main(string[] args)
     {
         int user = 1;
-        int[,] field = new int[3,3];
+        int[,] field = new int[3, 3];
         Print(field);
-        Console.Write("Введите номер строки и столаца для хода (нумерация с 1)");
-        string[] s = Console.ReadLine().Split();
-        int row = Convert.ToInt32(s[0]) -1 ,col = Convert.ToInt32(s[1]) - 1;
-        if (Move(row,col,field,user))
+       
+        for (int turn = 0; turn < 9; turn++)
         {
-            Print(field);
-            Console.Write("Введите номер строки и столаца для хода (нумерация с 1)");
-            s = Console.ReadLine().Split();
-            row = Convert.ToInt32(s[0])- 1;
-            row = Convert.ToInt32(s[0])- 1;
-            user = user == 1 ? 2 : 1;
+            while (true)
+            {
+                Console.Write("Введите номер строки и столаца для хода (нумерация с 1)");
+                string[] s = Console.ReadLine().Split();
+                int row = Convert.ToInt32(s[0]) - 1, col = Convert.ToInt32(s[1]) - 1;
+                if (Move(row, col, field, user))
+                {
+                    break;
+                }
+            }
+                Print(field);
+                user = user == 1 ? 2 : 1;
         }
         
 
